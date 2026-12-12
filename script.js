@@ -222,6 +222,19 @@ const result = document.getElementById("result");
 
 drawMap();
 
+const startSelect = document.getElementById("start");
+const endSelect = document.getElementById("end");
+const findButton = document.getElementById("findRoute");
+const result = document.getElementById("result");
+
+const againPanel = document.getElementById("againPanel");
+const yesAgain = document.getElementById("yesAgain");
+const noAgain = document.getElementById("noAgain");
+
+// วาดแผนที่เริ่มต้น
+drawMap();
+
+// ค้นหาเส้นทาง
 findButton.addEventListener("click", function () {
 
     const start = startSelect.value;
@@ -271,37 +284,41 @@ findButton.addEventListener("click", function () {
         }
     }
 
-    // รอให้ผู้ใช้ดูผลลัพธ์ก่อน แล้วค่อยถาม
-    setTimeout(function () {
+    // แสดงปุ่มถามหลังจากแสดงผลลัพธ์แล้ว
+    againPanel.hidden = false;
 
-        const again = confirm(
-            "ต้องการค้นหาเส้นทางอื่นอีกหรือไม่?"
-        );
+    // ซ่อนปุ่มค้นหาเดิมระหว่างรอคำตอบ
+    findButton.hidden = true;
+});
 
-        if (again) {
+// ถ้าต้องการค้นหาเส้นทางอื่น
+yesAgain.addEventListener("click", function () {
 
-            startSelect.value = "A";
-            endSelect.value = "F";
+    startSelect.value = "A";
+    endSelect.value = "F";
 
-            drawMap();
+    drawMap();
 
-            result.innerHTML = `
-                <h2>ผลลัพธ์</h2>
-                <p>กรุณาเลือกต้นทางและปลายทางใหม่</p>
-            `;
+    result.innerHTML = `
+        <h2>ผลลัพธ์</h2>
+        <p>กรุณาเลือกต้นทางและปลายทางใหม่</p>
+    `;
 
-        } else {
+    againPanel.hidden = true;
+    findButton.hidden = false;
+});
 
-            result.innerHTML += `
-                <hr>
-                <p>ขอบคุณที่ใช้บริการระบบ GPS</p>
-            `;
+// ถ้าไม่ต้องการค้นหาอีก
+noAgain.addEventListener("click", function () {
 
-            startSelect.disabled = true;
-            endSelect.disabled = true;
-            findButton.disabled = true;
-        }
+    againPanel.hidden = true;
 
-    }, 500);
+    result.innerHTML += `
+        <hr>
+        <p>ขอบคุณที่ใช้บริการระบบ GPS</p>
+    `;
 
+    startSelect.disabled = true;
+    endSelect.disabled = true;
+    findButton.disabled = true;
 });

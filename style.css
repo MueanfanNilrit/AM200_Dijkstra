@@ -157,3 +157,28 @@ select:disabled {
         padding: 14px;
     }
 }
+
+.again-panel {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.again-panel h3 {
+    color: #334155;
+}
+
+.again-panel .no-button {
+    background-color: #64748b;
+}
+
+.again-panel .no-button:hover {
+    background-color: #475569;
+}
+
+[hidden] {
+    display: none !important;
+}
