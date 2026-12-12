@@ -214,23 +214,6 @@ function dijkstra(start, end) {
 // =====================================
 // 5. รับค่าจากผู้ใช้และแสดงผล
 // =====================================
-
-const startSelect = document.getElementById("start");
-const endSelect = document.getElementById("end");
-const findButton = document.getElementById("findRoute");
-const result = document.getElementById("result");
-
-drawMap();
-
-const startSelect = document.getElementById("start");
-const endSelect = document.getElementById("end");
-const findButton = document.getElementById("findRoute");
-const result = document.getElementById("result");
-
-const againPanel = document.getElementById("againPanel");
-const yesAgain = document.getElementById("yesAgain");
-const noAgain = document.getElementById("noAgain");
-
 // วาดแผนที่เริ่มต้น
 drawMap();
 
