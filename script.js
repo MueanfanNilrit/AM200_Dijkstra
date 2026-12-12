@@ -235,6 +235,19 @@ const noAgain = document.getElementById("noAgain");
 drawMap();
 
 // ค้นหาเส้นทาง
+const startSelect = document.getElementById("start");
+const endSelect = document.getElementById("end");
+const findButton = document.getElementById("findRoute");
+const result = document.getElementById("result");
+
+const againPanel = document.getElementById("againPanel");
+const yesAgain = document.getElementById("yesAgain");
+const noAgain = document.getElementById("noAgain");
+
+// วาดแผนที่เริ่มต้น
+drawMap();
+
+// ค้นหาเส้นทาง
 findButton.addEventListener("click", function () {
 
     const start = startSelect.value;
