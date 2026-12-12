@@ -75,7 +75,7 @@ function drawMap(path = []) {
         const isActive = path.some((vertex, index) => {
             return index < path.length - 1 &&
                 ((vertex === from && path[index + 1] === to) ||
-                 (vertex === to && path[index + 1] === from));
+                    (vertex === to && path[index + 1] === from));
         });
 
         line.setAttribute(
@@ -90,8 +90,20 @@ function drawMap(path = []) {
             "http://www.w3.org/2000/svg", "text"
         );
 
-        label.setAttribute("x", (x1 + x2) / 2);
-        label.setAttribute("y", (y1 + y2) / 2 - 8);
+        let labelX = (x1 + x2) / 2;
+        let labelY = (y1 + y2) / 2 - 8;
+
+        // ปรับตำแหน่งตัวเลขของเส้น C-B
+        if (
+            (from === "B" && to === "C") ||
+            (from === "C" && to === "B")
+        ) {
+            labelX += 15;
+            labelY -= 10;
+        }
+
+        label.setAttribute("x", labelX);
+        label.setAttribute("y", labelY);
         label.setAttribute("class", "edge-label");
         label.textContent = weight;
 
