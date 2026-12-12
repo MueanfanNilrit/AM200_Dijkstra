@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #166534;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.map-container,
+.control-panel,
+.result-panel {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    margin-top: 0;
+    color: #334155;
+}
+
+#map {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+/* เส้นเชื่อมของกราฟ */
+.edge {
+    stroke: #94a3b8;
+    stroke-width: 3;
+}
+
+.edge.active {
+    stroke: #16a34a;
+    stroke-width: 6;
+}
+
+/* ตัวเลขระยะทางบนเส้น */
+.edge-label {
+    font-size: 15px;
+    fill: #334155;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+/* จุดยอด */
+.node {
+    fill: #2563eb;
+    stroke: white;
+    stroke-width: 3;
+}
+
+.node.active {
+    fill: #16a34a;
+}
+
+.node-label {
+    fill: white;
+    font-size: 17px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.map-note {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #15803d;
+}
+
+button:disabled,
+select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.result-panel {
+    line-height: 1.8;
+}
+
+.path {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.distance {
+    color: #166534;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .map-container,
+    .control-panel,
+    .result-panel {
+        padding: 14px;
+    }
+}

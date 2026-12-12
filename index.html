@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Shortest Path</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>GPS Navigation System</h1>
+        <p class="subtitle">ระบบค้นหาเส้นทางที่สั้นที่สุดด้วย Dijkstra's Algorithm</p>
+
+        <div class="map-container">
+            <h2>แผนที่จำลอง</h2>
+
+            <svg id="map" viewBox="0 0 700 420">
+                <!-- JavaScript จะวาดจุดและเส้นเชื่อมตรงนี้ -->
+            </svg>
+
+            <p class="map-note">
+                เส้นสีเขียวคือเส้นทางที่สั้นที่สุด
+            </p>
+        </div>
+
+        <div class="control-panel">
+
+            <h2>เลือกเส้นทาง</h2>
+
+            <label for="start">จุดต้นทาง</label>
+            <select id="start">
+                <option value="A">จุด A</option>
+                <option value="B">จุด B</option>
+                <option value="C">จุด C</option>
+                <option value="D">จุด D</option>
+                <option value="E">จุด E</option>
+                <option value="F">จุด F</option>
+            </select>
+
+            <label for="end">จุดปลายทาง</label>
+            <select id="end">
+                <option value="A">จุด A</option>
+                <option value="B">จุด B</option>
+                <option value="C">จุด C</option>
+                <option value="D">จุด D</option>
+                <option value="E">จุด E</option>
+                <option value="F" selected>จุด F</option>
+            </select>
+
+            <button id="findRoute">ค้นหาเส้นทาง</button>
+
+        </div>
+
+        <div class="result-panel" id="result">
+            <h2>ผลลัพธ์</h2>
+            <p>กรุณาเลือกต้นทางและปลายทาง</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
